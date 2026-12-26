@@ -26,7 +26,15 @@ const CONFIG = {
     },
     external: {
       header: 'More Work',
-      projects: [],
+      projects: [
+        {
+          title: 'StayFinder: Airbnb Clone',
+          description:
+            'A server-rendered booking app built with Node.js, Express, EJS, Tailwind CSS, and MongoDB. Guests can browse homes, save favorites, and view house rules; hosts can manage listings with photo and PDF uploads.',
+          videoUrl: '/Video Project.mp4',
+          link: 'https://github.com/TalhaHabib-hub/Learning-FullStack-MERN/tree/main/Backend%20Learning/20th_upload_and_delete_file',
+        },
+      ],
     },
   },
   seo: {

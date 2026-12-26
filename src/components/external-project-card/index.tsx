@@ -68,60 +68,91 @@ const ExternalProjectCard = ({
   };
 
   const renderExternalProjects = () => {
-    return externalProjects.map((item, index) => (
-      <a
-        className="card shadow-md card-sm bg-base-100 cursor-pointer"
-        key={index}
-        href={item.link}
-        onClick={(e) => {
-          e.preventDefault();
+    return externalProjects.map((item, index) =>
+      item.videoUrl ? (
+        <div className="card card-sm bg-base-100 shadow-md" key={index}>
+          <div className="p-5">
+            <video
+              className="w-full aspect-video rounded-lg bg-base-200"
+              controls
+              preload="metadata"
+              src={
+                item.videoUrl.startsWith('http')
+                  ? item.videoUrl
+                  : `${import.meta.env.BASE_URL}${item.videoUrl.replace(/^\/+/, '')}`
+              }
+            >
+              Your browser does not support the video tag.
+            </video>
+            <h2 className="font-medium text-center mt-4">{item.title}</h2>
+            <p className="mt-2 text-base-content text-sm text-justify">
+              {item.description}
+            </p>
+            <a
+              className="link link-primary mt-3 inline-block"
+              href={item.link}
+              target="_blank"
+              rel="noreferrer"
+            >
+              View project on GitHub
+            </a>
+          </div>
+        </div>
+      ) : (
+        <a
+          className="card shadow-md card-sm bg-base-100 cursor-pointer"
+          key={index}
+          href={item.link}
+          onClick={(e) => {
+            e.preventDefault();
 
-          try {
-            if (googleAnalyticId) {
-              ga.event('Click External Project', {
-                post: item.title,
-              });
+            try {
+              if (googleAnalyticId) {
+                ga.event('Click External Project', {
+                  post: item.title,
+                });
+              }
+            } catch (error) {
+              console.error(error);
             }
-          } catch (error) {
-            console.error(error);
-          }
 
-          window?.open(item.link, '_blank');
-        }}
-      >
-        <div className="p-8 h-full w-full">
-          <div className="flex items-center flex-col">
-            <div className="w-full">
-              <div className="px-4">
-                <div className="text-center w-full">
-                  <h2 className="font-medium text-center opacity-60 mb-2">
-                    {item.title}
-                  </h2>
-                  {item.imageUrl && (
-                    <div className="avatar opacity-90">
-                      <div className="w-24 h-24 mask mask-squircle">
-                        <LazyImage
-                          src={item.imageUrl}
-                          alt={'thumbnail'}
-                          placeholder={skeleton({
-                            widthCls: 'w-full',
-                            heightCls: 'h-full',
-                            shape: '',
-                          })}
-                        />
+            window?.open(item.link, '_blank');
+          }}
+        >
+          <div className="p-8 h-full w-full">
+            <div className="flex items-center flex-col">
+              <div className="w-full">
+                <div className="px-4">
+                  <div className="text-center w-full">
+                    <h2 className="font-medium text-center opacity-60 mb-2">
+                      {item.title}
+                    </h2>
+                    {item.imageUrl && (
+                      <div className="avatar opacity-90">
+                        <div className="w-24 h-24 mask mask-squircle">
+                          <LazyImage
+                            src={item.imageUrl}
+                            alt={'thumbnail'}
+                            placeholder={skeleton({
+                              widthCls: 'w-full',
+                              heightCls: 'h-full',
+                              shape: '',
+                            })}
+                          />
+                        </div>
                       </div>
-                    </div>
-                  )}
-                  <p className="mt-2 text-base-content text-sm text-justify">
-                    {item.description}
-                  </p>
+                    )}
+                    <p className="mt-2 text-base-content text-sm text-justify">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </a>
-    ));
+        </a>
+      ),
+    );
   };
 
   return (

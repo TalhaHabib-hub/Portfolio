@@ -196,6 +196,7 @@ const CONFIG = {
           title: 'Project Name',
           description:
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nunc ut.',
+          videoUrl: '/project-demo.mp4', // Optional playable video from public/
           imageUrl:
             'https://img.freepik.com/free-vector/illustration-gallery-icon_53876-27002.jpg',
           link: 'https://example.com',
@@ -664,7 +665,7 @@ const CONFIG = {
 #### External Projects
 
 - **Highlight Projects Beyond GitHub:** Feature projects hosted on other platforms or personal websites.
-- **Control over Content:** Provide custom titles, descriptions, images, and links for each external project.
+- **Control over Content:** Provide custom titles, descriptions, images, and links for each external project. Add an optional `videoUrl` to display a playable video from `public/`; the project description and link appear below it.
 
 ```ts
 // gitprofile.config.ts
@@ -679,6 +680,7 @@ const CONFIG = {
           title: 'Project Name',
           description:
             'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed euismod, nunc ut.',
+          videoUrl: '/project-demo.mp4', // Optional playable video from public/
           imageUrl:
             'https://img.freepik.com/free-vector/illustration-gallery-icon_53876-27002.jpg',
           link: 'https://example.com',
