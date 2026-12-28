@@ -94,7 +94,9 @@ const ExternalProjectCard = ({
               target="_blank"
               rel="noreferrer"
             >
-              View project on GitHub
+              {item.link.includes('github.com')
+                ? 'View project on GitHub'
+                : 'View live project'}
             </a>
           </div>
         </div>

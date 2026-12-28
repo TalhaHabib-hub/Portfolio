@@ -6,7 +6,7 @@ const CONFIG = {
   base: '/',
   projects: {
     github: {
-      display: true,
+      display: false,
       header: 'Selected GitHub Projects',
       mode: 'automatic',
       automatic: {
@@ -27,6 +27,13 @@ const CONFIG = {
     external: {
       header: 'More Work',
       projects: [
+        {
+          title: 'School Management System',
+          description:
+            'A complete school management platform for organizing academic and administrative work, with a streamlined interface for managing users and school operations.',
+          videoUrl: '/SMS.mp4',
+          link: 'https://talha-school-management-ch.vercel.app',
+        },
         {
           title: 'StayFinder: Airbnb Clone',
           description:
